@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGRO-PICK | Farm Products</title>
+  <link rel="stylesheet" href="css/products.css">
+</head>
+<body class="products-page">
+  <aside class="products-sidebar">
+    <a class="brand" href="dashboard.html" aria-label="AGRO-PICK home">
+      <img src="images/farmer-logo.png" alt="Farmer and leaves logo">
+      <span>AGRO-<b>PICK</b></span>
+      <small>Harvest Smarter. Pick Better.</small>
+    </a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a href="dashboard.html"><span>⌂</span>Dashboard</a>
+       <a class="active" href="product.html"><span>🌿</span>Farm Products</a>
+      <a href="route.html"><span>📍</span>Map &amp; Router</a>
+      <a href="dashboard.html#alerts"><span>♧</span>Alerts <b class="alert-count">3</b></a>
+      <a href="dashboard.html#depth-chart"><span>▥</span>Reports</a>
+      <a href="dashboard.html#settings"><span>⚙</span>Settings</a>
+      <a href="dashboard.html#profile"><span>♙</span>Profile</a>
+    </nav>
+    <div class="sidebar-landscape" aria-hidden="true"></div>
+    <p class="sidebar-note">Safe Journey.<br>Successful Pickup!</p>
+  </aside>
+
+  <main class="products-main">
+    <header class="topbar">
+      <button class="icon-button notification" type="button" aria-label="Notifications">♧<i></i></button>
+      <div class="user-info"><span class="avatar">👨🏻‍🌾</span><span>Jovanie</span><span>⌄</span></div>
+    </header>
+
+    <section class="products-shell">
+      <div class="page-heading">
+        <div class="heading-leaf">🌱</div>
+        <div><h1>Farm Products</h1><p>Explore agricultural products from farmers in Bukidnon</p></div>
+        <button class="cart-button" id="openCart" type="button">🛒 Cart <b id="cartCount">0</b></button>
+      </div>
+
+      <form class="search-bar" id="searchForm">
+        <span>⌕</span>
+        <input id="productSearch" type="search" placeholder="Search agricultural products..." aria-label="Search agricultural products">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+
+      <div class="category-list" id="categoryList" aria-label="Product categories">
+        <button class="category active" data-category="All Products">All Products</button>
+        <button class="category" data-category="Grains">🌾 Grains</button>
+        <button class="category" data-category="Vegetables">🥬 Vegetables</button>
+        <button class="category" data-category="Fruits">🍎 Fruits</button>
+        <button class="category" data-category="Root Crops">🥔 Root Crops</button>
+        <button class="category" data-category="Livestock">🐄 Livestock</button>
+        <button class="category" data-category="Fishery">🐟 Fishery</button>
+        <button class="category" data-category="Others">••• Others</button>
+      </div>
+
+      <div class="results-line"><span id="resultCount">Showing all products</span><span>Prices are sample farmer listings</span></div>
+      <section class="product-grid" id="productGrid" aria-live="polite"></section>
+      <div class="empty-state" id="emptyState" hidden>No products found. Try another product name or category.</div>
+    </section>
+    <footer class="page-footer">AGRO-PICK · Supporting local farmers in Bukidnon</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="cart-dialog" id="cartDialog">
+    <div class="dialog-head"><div><h2>My Cart</h2><p>Products selected for pickup</p></div><button class="close-dialog" id="closeCart" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-total"><span>Estimated total</span><strong id="cartTotal">₱0.00</strong></div>
+    <p class="cart-note">Demo cart only. No online payment or database is connected.</p>
+  </dialog>
+
+  <script src="js/products.js"></script>
+</body>
+</html>

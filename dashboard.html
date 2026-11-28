@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGRO-PICK | Farm Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar">
+    <a class="dash-brand" href="index.html">
+      <img src="images/farmer-logo.png" alt="AGRO-PICK farmer logo">
+      <span>AGRO-PICK</span>
+    </a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="selected" href="dashboard.html"><span>⌂</span>Dashboard</a>
+      <a href="route.html"><span>⌖</span>Route Map</a>
+      <a href="product.html"><span>♧</span>Farm Products</a>
+      <a href="#notifications"><span>♧</span>Notifications <b class="alert-count">99+</b></a>
+      <a href="#depth-chart"><span>▤</span>Report</a>
+      <a href="#settings"><span>⚙</span>Settings</a>
+      <a href="#profile"><span>♙</span>Profile</a>
+    </nav>
+    <div class="sidebar-farm-art" aria-hidden="true">🌱　🌾　tractor</div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="topbar">
+      <div class="topbar-spacer"></div>
+      <button class="alerts-button" id="notifications" type="button">♧ <span>99+ Notifications</span></button>
+      <button class="profile-button" id="profile" type="button" aria-label="Profile">👤</button>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">AGRICULTURE MONITORING SYSTEM</p>
+      <h1>Good day, Hanna Jane Martisano!</h1>
+      <p>Optimize your farm operations with real-time insights.</p>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel weather-panel">
+        <div class="panel-topline">
+          <span class="sector-pill">📍 Sector 136</span>
+          <span class="unit-switch"><b>°C</b><span>°F</span></span>
+        </div>
+        <div class="weather-date">Monday <small>19 Sep, 2024</small></div>
+        <div class="weather-icon" aria-hidden="true">🌤️</div>
+        <div class="temperature">24°C</div>
+        <p>High: 27° &nbsp; Low: 10°</p>
+        <div class="weather-bottom">Cloudy <small>Feels like 26°</small></div>
+      </article>
+
+      <article class="panel soil-panel">
+        <span class="site-pill">📍 Site name 1</span>
+        <h2>🌱 Soil moisture</h2>
+        <div class="soil-value">25%</div>
+        <div class="soil-ground" aria-hidden="true"><span>🌱</span><span>🌿</span><span>🌱</span><span>🌿</span><span>🌱</span></div>
+        <div class="soil-metrics">
+          <div><span>💧</span><small>Soil moisture</small><b>25%</b></div>
+          <div><span>⚗</span><small>Salinity</small><b>0.8 dS/m</b></div>
+          <div><span>♨</span><small>Soil Temp.</small><b>26°C</b></div>
+          <div><span>♧</span><small>Oxygen</small><b>20%</b></div>
+        </div>
+      </article>
+
+      <article class="panel users-panel">
+        <div class="panel-heading dark-heading"><h2>♟ Recent users</h2><a href="#users">View all →</a></div>
+        <table id="users">
+          <thead><tr><th>S.No.</th><th>UID</th><th>Name</th><th>Sites</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>AQ001</td><td>Ajay Singh</td><td>9</td></tr>
+            <tr><td>02</td><td>AQ002</td><td>Pankaj dev</td><td>3</td></tr>
+            <tr><td>03</td><td>AQ003</td><td>Devraj Bhosale</td><td>2</td></tr>
+            <tr><td>04</td><td>AQ004</td><td>Suman Singh</td><td>7</td></tr>
+            <tr><td>05</td><td>AQ005</td><td>Priti goel</td><td>9</td></tr>
+            <tr><td>06</td><td>AQ006</td><td>Akshay Kumar</td><td>6</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <section class="stats-stack" id="farm-stats" aria-label="Farm statistics">
+        <article class="stat-card"><span>⌂</span><label>Sites</label><b>23</b><i>➜</i></article>
+        <article class="stat-card"><span>🌱</span><label>Nodes</label><b>54</b><i>➜</i></article>
+        <article class="stat-card"><span>♧</span><label>Gateways</label><b>23</b><i>➜</i></article>
+        <article class="stat-card"><span>♙</span><label>Users</label><b>23</b><i>➜</i></article>
+      </section>
+
+      <article class="panel map-panel" id="farm-map">
+        <div class="map-title">
+          <div><h2>Farm location map</h2><p>Zoom in to view roads, houses and farm lots</p></div>
+          <span class="map-live">● Map</span>
+        </div>
+        <div id="farmMap" role="application" aria-label="Interactive farm map"></div>
+        <div class="map-note">Demo map view. Set your actual farm coordinates in dashboard.js.</div>
+      </article>
+
+      <article class="panel chart-panel" id="depth-chart">
+        <div class="panel-heading chart-heading"><h2>Depth wise data</h2><select aria-label="Select farm site"><option>Site name 1</option></select></div>
+        <div class="chart">
+          <div class="y-labels"><span>40 ppm</span><span>30 ppm</span><span>20 ppm</span><span>10 ppm</span><span>0 ppm</span></div>
+          <svg viewBox="0 0 440 260" role="img" aria-label="Sample depth-wise data chart">
+            <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#45d66a" stop-opacity=".55"/><stop offset="1" stop-color="#45d66a" stop-opacity=".05"/></linearGradient></defs>
+            <g class="grid-lines"><path d="M20 20H420 M20 70H420 M20 120H420 M20 170H420 M20 220H420"/><path d="M20 20V220 M77 20V220 M134 20V220 M191 20V220 M248 20V220 M305 20V220 M362 20V220 M420 20V220"/></g>
+            <path class="chart-area" d="M20 190 L77 170 L134 100 L191 70 L248 170 L305 150 L362 70 L420 30 L420 220 L20 220Z"/>
+            <path class="chart-line" d="M20 190 L77 170 L134 100 L191 70 L248 170 L305 150 L362 70 L420 30"/>
+            <g class="chart-dots"><circle cx="20" cy="190" r="4"/><circle cx="77" cy="170" r="4"/><circle cx="134" cy="100" r="4"/><circle cx="191" cy="70" r="4"/><circle cx="248" cy="170" r="4"/><circle cx="305" cy="150" r="4"/><circle cx="362" cy="70" r="4"/><circle cx="420" cy="30" r="4"/></g>
+          </svg>
+          <div class="x-labels"><span>10 am</span><span>11 am</span><span>12 pm</span><span>01 pm</span><span>02 pm</span><span>03 pm</span><span>04 pm</span><span>05 pm</span></div>
+        </div>
+      </article>
+    </section>
+    <footer class="dashboard-footer">AGRO-PICK · Smart farming, better growing.</footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/script.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGRO-PICK | Route Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/route.css">
+</head>
+<body class="dashboard-page route-page">
+  <aside class="sidebar">
+    <a class="dash-brand" href="index.html">
+      <img src="images/farmer-logo.png" alt="AGRO-PICK farmer logo">
+      <span>AGRO-PICK</span>
+    </a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a href="dashboard.html"><span>⌂</span>Dashboard</a>
+      <a class="selected" href="route.html"><span>⌖</span>Route Map</a>
+      <a href="product.html"><span>♧</span>Farm Products</a>
+      <a href="dashboard.html#alerts"><span>♧</span>Alerts <b class="alert-count">3</b></a>
+      <a href="dashboard.html#depth-chart"><span>▤</span>Report</a>
+      <a href="dashboard.html#settings"><span>⚙</span>Settings</a>
+      <a href="dashboard.html#profile"><span>♙</span>Profile</a>
+    </nav>
+    <div class="sidebar-farm-art" aria-hidden="true">🌱　🌾　🚜</div>
+  </aside>
+
+  <main class="dashboard-main route-main">
+    <header class="topbar route-topbar">
+      <a class="back-dashboard" href="dashboard.html"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+      <span class="route-date" id="routeDate"></span>
+    </header>
+
+    <section class="route-heading">
+      <div>
+        <p class="eyebrow">AGRO-PICK TRAVEL SAFETY</p>
+        <h1>Route Map & Weather Monitoring</h1>
+        <p>Explore farm destinations in Bukidnon, view rainfall radar, and check sample road and terrain caution notices.</p>
+      </div>
+      <span class="route-live"><i></i> INTERACTIVE MAP</span>
+    </section>
+
+    <section class="route-tools">
+      <label class="route-search">
+        <span><i class="fa-solid fa-location-dot"></i> Search location</span>
+        <input id="routeSearch" type="text" placeholder="Search municipality or place in Bukidnon">
+      </label>
+      <button class="route-action" id="searchLocation" type="button"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+      <button class="route-action secondary" id="showBukidnon" type="button"><i class="fa-solid fa-map-pin"></i> Bukidnon</button>
+      <button class="route-action secondary" id="toggleRain" type="button"><i class="fa-solid fa-cloud-rain"></i> Rain Radar</button>
+    </section>
+
+    <section class="route-layout">
+      <div class="route-map-card">
+        <div class="route-map-title">
+          <div><h2><i class="fa-solid fa-map-location-dot"></i> Bukidnon Route Map</h2><p>Click map markers to view destination information</p></div>
+          <span class="map-status"><i></i> Map ready</span>
+        </div>
+        <div id="routeMap" aria-label="Interactive map of Bukidnon"></div>
+        <div class="route-legend">
+          <span><i class="legend-pin farm-pin"></i> Farm / destination</span>
+          <span><i class="legend-pin caution-pin"></i> Caution area (sample)</span>
+          <span><i class="legend-pin road-pin"></i> Road reminder</span>
+        </div>
+      </div>
+
+      <aside class="route-info">
+        <section class="open-meteo-card" aria-label="Open-Meteo live weather forecast">
+          <div class="open-meteo-heading">
+            <div><p class="eyebrow">OPEN-METEO WEATHER</p><h2>Live Weather Forecast</h2></div>
+            <span id="weatherStatus" class="weather-live-status">Loading...</span>
+          </div>
+          <div class="weather-current">
+            <span id="weatherIcon" class="weather-main-icon" aria-hidden="true">🌤️</span>
+            <div><strong id="weatherTemperature">--°C</strong><p id="weatherDescription">Getting latest weather...</p><small id="weatherUpdated">Bukidnon, Philippines</small></div>
+          </div>
+          <div class="weather-metrics">
+            <div><span>💧 Humidity</span><b id="weatherHumidity">--%</b></div>
+            <div><span>🌧️ Rainfall</span><b id="weatherRain">-- mm</b></div>
+            <div><span>💨 Wind speed</span><b id="weatherWind">-- km/h</b></div>
+            <div><span>🌡️ Feels like</span><b id="weatherFeels">--°C</b></div>
+          </div>
+          <div class="weather-hourly-heading"><b>Hourly forecast</b><small>Next 6 hours</small></div>
+          <div id="hourlyForecast" class="hourly-forecast"><p>Loading forecast...</p></div>
+          <p class="weather-provider">Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+        </section>
+        <div class="info-heading"><div><p class="eyebrow">SELECTED LOCATION</p><h2 id="placeTitle">Bukidnon, Philippines</h2></div><span class="risk-badge" id="riskBadge">General</span></div>
+        <p id="placeDescription" class="place-description">Choose a marker or click a point on the map to view its travel notes.</p>
+        <div class="info-divider"></div>
+        <div class="condition-row"><span class="condition-icon weather"><i class="fa-solid fa-cloud-sun-rain"></i></span><div><b>Weather & rainfall</b><small id="rainText">Turn on Rain Radar to view the latest available radar layer.</small></div></div>
+        <div class="condition-row"><span class="condition-icon landslide"><i class="fa-solid fa-mountain-sun"></i></span><div><b>Landslide awareness</b><small id="landslideText">Use extra caution near steep slopes after prolonged or heavy rain.</small></div></div>
+        <div class="condition-row"><span class="condition-icon road"><i class="fa-solid fa-road"></i></span><div><b>Road condition reminder</b><small id="roadText">Confirm road passability and closures with local authorities before travel.</small></div></div>
+        <div class="route-warning"><i class="fa-solid fa-triangle-exclamation"></i><div><b>Safety reminder</b><p>Do not travel through flooded roads, active landslide zones, or officially closed routes.</p></div></div>
+        <p class="route-disclaimer">Map markers and hazard labels on this prototype are sample advisory points, not verified live government warnings or road-closure reports.</p>
+      </aside>
+    </section>
+
+    <section class="route-bottom-grid">
+      <article class="route-bottom-card">
+        <h3><i class="fa-solid fa-cloud-rain"></i> Rain radar</h3>
+        <p id="radarStatus">Radar is off. Select “Rain Radar” to request the latest available RainViewer radar overlay.</p>
+      </article>
+      <article class="route-bottom-card">
+        <h3><i class="fa-solid fa-wind"></i> Typhoon monitoring</h3>
+        <p>For official tropical cyclone bulletins and track forecasts, check PAGASA updates before planning long-distance pickups.</p>
+        <a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener">Visit PAGASA <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </article>
+      <article class="route-bottom-card">
+        <h3><i class="fa-solid fa-shield-heart"></i> Before departure</h3>
+        <p>Check weather, confirm the farm destination, contact the supplier, and verify the latest road conditions.</p>
+      </article>
+    </section>
+    <footer class="dashboard-footer">AGRO-PICK · Safer routes for agricultural product pickups.</footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/route-map.js"></script>
+</body>
+</html>
