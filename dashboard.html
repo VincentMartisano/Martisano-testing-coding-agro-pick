@@ -17,19 +17,18 @@
     <nav class="side-nav" aria-label="Main navigation">
       <a class="selected" href="dashboard.html"><span>⌂</span>Dashboard</a>
       <a href="route.html"><span>⌖</span>Route Map</a>
-      <a href="product.html"><span>♧</span>Farm Products</a>
-      <a href="#notifications"><span>♧</span>Notifications <b class="alert-count">99+</b></a>
-      <a href="#depth-chart"><span>▤</span>Report</a>
+      <a href="#alerts-section" data-view="alerts"><span>♧</span>Alerts <b class="alert-count" id="sidebarAlertCount">3</b></a>
       <a href="#settings"><span>⚙</span>Settings</a>
       <a href="#profile"><span>♙</span>Profile</a>
+      <a href="login.html" id="logoutLink"><span>⇥</span>Logout</a>
     </nav>
-    <div class="sidebar-farm-art" aria-hidden="true">🌱　🌾　tractor</div>
+    <div class="sidebar-farm-art" aria-hidden="true">🌱　🌾　🚜</div>
   </aside>
 
   <main class="dashboard-main">
     <header class="topbar">
       <div class="topbar-spacer"></div>
-      <button class="alerts-button" id="notifications" type="button">♧ <span>99+ Notifications</span></button>
+      <button class="alerts-button" id="topAlertsButton" type="button">♧ <span>Alerts</span> <b class="top-alert-count" id="topAlertCount"></b></button>
       <button class="profile-button" id="profile" type="button" aria-label="Profile">👤</button>
     </header>
 
@@ -37,6 +36,56 @@
       <p class="eyebrow">AGRICULTURE MONITORING SYSTEM</p>
       <h1>Good day, Hanna Jane Martisano!</h1>
       <p>Optimize your farm operations with real-time insights.</p>
+    </section>
+
+    <!-- Alerts view: opens in the main right-side content area when Alerts is selected. -->
+    <section class="alerts-view" id="alerts-section" hidden aria-labelledby="alertsTitle">
+      <div class="alerts-view-heading">
+        <div>
+          <p class="eyebrow">AGRO-PICK NOTIFICATIONS</p>
+          <h1 id="alertsTitle">Alerts &amp; Advisories</h1>
+          <p>Weather, landslide, road and farm pickup reminders for Bukidnon.</p>
+        </div>
+        <button class="mark-all-read" id="markAllRead" type="button">✓ Mark all as read</button>
+      </div>
+
+      <div class="alert-summary-grid">
+        <article class="alert-summary-card"><span class="summary-icon weather-summary">☔</span><div><b id="weatherAlertTotal">1</b><small>Weather alerts</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon land-summary">⛰</span><div><b id="landslideAlertTotal">1</b><small>Landslide advisories</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon road-summary">🚧</span><div><b id="roadAlertTotal">1</b><small>Road reminders</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon unread-summary">●</span><div><b id="unreadAlertTotal">3</b><small>Unread alerts</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon unread-summary">●</span><div><b id="totalAlerts">3</b><small>Total alerts</small></div></article>
+         <article class="alert-summary-card"><span class="summary-icon unread-summary">🌊</span><div><b id="floodAlertTotal">3</b><small>flood alerts</small></div></article>
+      </div>
+      <div class="alerts-panel">
+        <div class="alerts-toolbar">
+          <div><h2>Recent notifications</h2><p>Click an alert to mark it as read.</p></div>
+          <div class="alert-filters" role="group" aria-label="Filter alerts">
+            <button class="active" type="button" data-alert-filter="all">All</button>
+            <button type="button" data-alert-filter="unread">Unread</button>
+            <button type="button" data-alert-filter="weather">Weather &amp; flood</button>
+            <button type="button" data-alert-filter="travel">Road &amp; landslide</button>
+          </div>
+        </div>
+        <div class="alert-list" id="alertList" aria-live="polite">
+          <article class="alert-item unread" data-category="weather" data-unread="true">
+            <span class="alert-item-icon weather-summary">☔</span><div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">WEATHER ADVISORY</span><time>Today · 8:30 AM</time></div><h3>Rainfall advisory </h3><p>Rain is possible in the area. Check the latest forecast before scheduling your farm pickup.</p><small></small></div><span class="unread-dot" aria-label="Unread"></span>
+          </article>
+          <article class="alert-item unread" data-category="landslide" data-unread="true">
+            <span class="alert-item-icon land-summary">⛰</span><div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">LANDSLIDE AWARENESS</span><time>Today · 7:15 AM</time></div><h3>Use caution near steep slopes</h3><p>Wet or steep roads may be hazardous after prolonged rain. Confirm local conditions before departure.</p><small></small></div><span class="unread-dot" aria-label="Unread"></span>
+          </article>
+          <article class="alert-item unread" data-category="road" data-unread="true">
+            <span class="alert-item-icon road-summary">🚧</span><div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">ROAD REMINDER</span><time>Today · 6:40 AM</time></div><h3>Verify road passability </h3><p>Check with local authorities or your supplier for road works, closures, and safe access to the farm.</p><small></small></div><span class="unread-dot" aria-label="Unread"></span>
+          </article>
+          <article class="alert-item" data-category="pickup" data-unread="false">
+            <span class="alert-item-icon pickup-summary">🌾</span><div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">PICKUP REMINDER</span><time>Yesterday · 3:00 PM</time></div><h3>Confirm your farm pickup schedule</h3><p>Contact the farmer to confirm product availability, quantity, and pickup time.</p><small>Applies to your selected farm destination</small></div>
+          </article>
+          <article class="alert-item" data-category="flood" data-unread="false">
+            <span class="alert-item-icon flood-summary">🌊</span><div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">FLOOD REMINDER</span><time>Yesterday · 2:30 PM</time></div><h3>Confirm your farm pickup schedule</h3><p>Contact the farmer to confirm product availability, quantity, and pickup time.</p><small></small></div><span class="unread-dot" aria-label="Unread"></span>
+          </article>
+        </div>
+        <p class="alerts-disclaimer">Prototype advisories only. These sample alerts are not official PAGASA, MGB, DPWH or LGU emergency warnings. Verify current conditions with local authorities.</p>
+      </div>
     </section>
 
     <section class="dashboard-grid">
@@ -118,5 +167,6 @@
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="js/script.js"></script>
   <script src="js/dashboard.js"></script>
+  <script src="js/alerts.js"></script>
 </body>
 </html>

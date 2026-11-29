@@ -10,22 +10,25 @@
   <link rel="stylesheet" href="css/route.css">
 </head>
 <body class="dashboard-page route-page">
+    <!-- Section: <aside -->
   <aside class="sidebar">
     <a class="dash-brand" href="index.html">
       <img src="images/farmer-logo.png" alt="AGRO-PICK farmer logo">
       <span>AGRO-PICK</span>
     </a>
+     <!-- Section: <nav -->
     <nav class="side-nav" aria-label="Main navigation">
       <a href="dashboard.html"><span>⌂</span>Dashboard</a>
       <a class="selected" href="route.html"><span>⌖</span>Route Map</a>
-      <a href="product.html"><span>♧</span>Farm Products</a>
-      <a href="dashboard.html#alerts"><span>♧</span>Alerts <b class="alert-count">3</b></a>
-      <a href="dashboard.html#depth-chart"><span>▤</span>Report</a>
+      <a href="dashboard.html#alerts"><span>♧</span>Alerts <b class="alert-count"></b></a>
       <a href="dashboard.html#settings"><span>⚙</span>Settings</a>
       <a href="dashboard.html#profile"><span>♙</span>Profile</a>
     </nav>
+      <!-- Section: <div -->
     <div class="sidebar-farm-art" aria-hidden="true">🌱　🌾　🚜</div>
   </aside>
+
+  <!-- Section: <main -->
 
   <main class="dashboard-main route-main">
     <header class="topbar route-topbar">
@@ -96,17 +99,6 @@
         <p class="route-disclaimer">Map markers and hazard labels on this prototype are sample advisory points, not verified live government warnings or road-closure reports.</p>
       </aside>
     </section>
-
-    <section class="route-bottom-grid">
-      <article class="route-bottom-card">
-        <h3><i class="fa-solid fa-cloud-rain"></i> Rain radar</h3>
-        <p id="radarStatus">Radar is off. Select “Rain Radar” to request the latest available RainViewer radar overlay.</p>
-      </article>
-      <article class="route-bottom-card">
-        <h3><i class="fa-solid fa-wind"></i> Typhoon monitoring</h3>
-        <p>For official tropical cyclone bulletins and track forecasts, check PAGASA updates before planning long-distance pickups.</p>
-        <a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener">Visit PAGASA <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      </article>
       <article class="route-bottom-card">
         <h3><i class="fa-solid fa-shield-heart"></i> Before departure</h3>
         <p>Check weather, confirm the farm destination, contact the supplier, and verify the latest road conditions.</p>
@@ -114,6 +106,8 @@
     </section>
     <footer class="dashboard-footer">AGRO-PICK · Safer routes for agricultural product pickups.</footer>
   </main>
+
+   <!-- Section: <script -->
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

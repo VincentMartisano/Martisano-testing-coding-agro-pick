@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGRO-PICK | Create Account</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="register-page">
+  <header class="register-navbar">
+    <a class="register-brand" href="index.html" aria-label="AGRO-PICK Home">
+      <img src="images/farmer-logo.png" alt="AGRO-PICK Farmer Logo" class="brand-logo">
+      <span>AGRO-PICK</span>
+    </a>
+    <nav class="register-nav">
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="register-main">
+    <section class="register-card">
+      <div class="register-card-brand">
+        <img src="images/farmer-logo.png" alt="AGRO-PICK Farmer Logo" class="brand-logo">
+        <span>AGRO-PICK</span>
+      </div>
+      <div class="register-heading">
+        <h1>Create Account</h1>
+        <p>Register to get started!</p>
+      </div>
+
+      <form id="registerForm" class="register-form">
+        <label for="fullName">Full Name</label>
+        <div class="register-input-wrap">
+          <span class="register-icon" aria-hidden="true">👤</span>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required autocomplete="name">
+        </div>
+
+        <label for="registerEmail">Email Address</label>
+        <div class="register-input-wrap">
+          <span class="register-icon" aria-hidden="true">✉</span>
+          <input type="email" id="registerEmail" name="email" placeholder="Enter your email" required autocomplete="email">
+        </div>
+
+        <label for="registerPassword">Password</label>
+        <div class="register-input-wrap">
+          <span class="register-icon" aria-hidden="true">🔒</span>
+          <input type="password" id="registerPassword" name="password" placeholder="At least 8 characters" minlength="8" required autocomplete="new-password">
+          <button class="register-password-toggle" type="button" data-toggle="registerPassword" aria-label="Show password">◉</button>
+        </div>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="register-input-wrap">
+          <span class="register-icon" aria-hidden="true">🔒</span>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" minlength="8" required autocomplete="new-password">
+          <button class="register-password-toggle" type="button" data-toggle="confirmPassword" aria-label="Show confirm password">◉</button>
+        </div>
+
+        <label class="register-show-row">
+          <input type="checkbox" id="showAllPasswords">
+          <span>Show Password</span>
+        </label>
+
+        <p class="register-message" id="registerMessage" role="status" aria-live="polite"></p>
+        <button class="register-submit" type="submit">Register</button>
+      </form>
+
+      <p class="register-login">Already have an account? <a href="login.html">Login here</a></p>
+      <p class="register-back"><a href="index.html">← Back to Home</a></p>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
