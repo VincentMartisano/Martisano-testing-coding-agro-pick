@@ -28,3 +28,5 @@ This is a front-end prototype and does not use a database. Product names, prices
 
 ## Project Goals
 To develop a user-friendly agricultural advisory website that helps buyers explore farm products and supports more convenient farm pickup planning in Bukidnon.
+
+AGRO-PICK — Harvest Smarter. Pick Better.
