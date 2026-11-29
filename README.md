@@ -25,3 +25,6 @@ A front-end web prototype for agricultural buyers in Bukidnon. It includes a das
 
 ## Notes
 This is a front-end prototype and does not use a database. Product names, prices, and listings are sample data; confirm actual availability and prices with farmers. Product photos load from Unsplash and therefore need an internet connection. The route/weather page also uses external map and weather services.
+
+## Project Goals
+To develop a user-friendly agricultural advisory website that helps buyers explore farm products and supports more convenient farm pickup planning in Bukidnon.
