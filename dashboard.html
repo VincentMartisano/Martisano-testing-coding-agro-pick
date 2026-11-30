@@ -88,78 +88,57 @@
       </div>
     </section>
 
-    <section class="dashboard-grid">
-      <article class="panel weather-panel">
-        <div class="panel-topline">
-          <span class="sector-pill">📍 Sector 136</span>
-          <span class="unit-switch"><b>°C</b><span>°F</span></span>
+    
+
+
+      <section class="weather-dashboard-layout" aria-label="Live weather monitoring">
+        <article class="panel map-panel" id="farm-map">
+          <div class="map-title">
+            <div><h2>Farm location map</h2><p>Zoom in to view roads, houses and farm lots</p></div>
+            <span class="map-live">● Map</span>
+          </div>
+          <div id="farmMap" role="application" aria-label="Interactive farm map"></div>
+          <div class="map-note">Farm map and location markers</div>
+        </article>
+
+        <div class="weather-side-column">
+          <article class="panel live-overview">
+            <div class="weather-card-heading"><div><span class="eyebrow">DETAIL OVERVIEW</span><h2>Current Weather</h2></div><span class="live-tag">● LIVE</span></div>
+            <div class="current-weather-row"><span class="big-weather-icon" id="wxIcon">🌤️</span><div><strong id="wxTemp">--°C</strong><b id="wxCondition">Loading weather...</b><small id="wxFeels">Feels like --°C</small></div></div>
+            <div class="weather-metrics"><div><small>HUMIDITY</small><b id="wxHumidity">--%</b></div><div><small>WIND SPEED</small><b id="wxWind">-- km/h</b></div><div><small>PRESSURE</small><b id="wxPressure">-- hPa</b></div></div>
+            <div class="weather-updated" id="wxUpdated">Connecting to Open-Meteo...</div>
+          </article>
+
+          <article class="panel forecast-panel">
+            <div class="weather-card-heading"><div><span class="eyebrow">UPCOMING CONDITIONS</span><h2>7-Day Forecast</h2></div><span class="mini-icon">☷</span></div>
+            <div class="forecast-list" id="wxForecast"><p class="muted">Loading 7-day forecast...</p></div>
+          </article>
+
+          <article class="panel precipitation-panel">
+            <div class="weather-card-heading"><div><span class="eyebrow">RAINFALL MONITORING</span><h2>Precipitation Overview</h2></div><span class="mini-icon">☔</span></div>
+            <div class="precip-total"><strong id="wxRainTotal">-- mm</strong><span>Expected today</span></div>
+            <div class="rain-bars" id="wxRainBars" aria-label="Hourly precipitation chart"></div>
+            <div class="rain-axis"><span>6 AM</span><span>10 AM</span><span>2 PM</span><span>6 PM</span></div>
+            <small class="muted" id="wxRainNote">Hourly precipitation forecast</small>
+          </article>
         </div>
-        <div class="weather-date">Monday <small>19 Sep, 2024</small></div>
-        <div class="weather-icon" aria-hidden="true">🌤️</div>
-        <div class="temperature">24°C</div>
-        <p>High: 27° &nbsp; Low: 10°</p>
-        <div class="weather-bottom">Cloudy <small>Feels like 26°</small></div>
-      </article>
 
-      <article class="panel soil-panel">
-        <span class="site-pill">📍 Site name 1</span>
-        <h2>🌱 Soil moisture</h2>
-        <div class="soil-value">25%</div>
-        <div class="soil-ground" aria-hidden="true"><span>🌱</span><span>🌿</span><span>🌱</span><span>🌿</span><span>🌱</span></div>
-        <div class="soil-metrics">
-          <div><span>💧</span><small>Soil moisture</small><b>25%</b></div>
-          <div><span>⚗</span><small>Salinity</small><b>0.8 dS/m</b></div>
-          <div><span>♨</span><small>Soil Temp.</small><b>26°C</b></div>
-          <div><span>♧</span><small>Oxygen</small><b>20%</b></div>
+        <div class="weather-bottom-grid">
+          <article class="panel extremes-panel">
+            <div class="weather-card-heading"><div><span class="eyebrow">LOCAL WEATHER CONDITIONS</span><h2>Regional Extremes</h2></div><span class="mini-icon">⚠</span></div>
+            <div class="extreme-notice" id="wxAdvice">Checking today's weather conditions...</div>
+            <div class="extreme-stats"><div><small>MAX WIND GUST</small><b id="wxGust">-- km/h</b></div><div><small>TOTAL RAINFALL</small><b id="wxRainDay">-- mm</b></div></div>
+            <p class="data-note">Forecast-based indicators for the selected Bukidnon coordinates; not official emergency alerts.</p>
+          </article>
+          <article class="panel air-panel">
+            <div class="weather-card-heading"><div><span class="eyebrow">ENVIRONMENT MONITORING</span><h2>Air Quality Trends</h2></div><span class="air-status" id="wxAirStatus">Loading</span></div>
+            <div class="air-main"><strong id="wxAqi">--</strong><span>European AQI<br><small id="wxAqiLabel">Air quality index</small></span></div>
+            <div class="aqi-track"><span id="wxAqiBar"></span></div>
+            <div class="air-pollutants"><div><small>PM2.5</small><b id="wxPm25">--</b></div><div><small>PM10</small><b id="wxPm10">--</b></div><div><small>O₃</small><b id="wxOzone">--</b></div></div>
+            <p class="data-note">Air-quality readings from Open-Meteo where available.</p>
+          </article>
         </div>
-      </article>
-
-      <article class="panel users-panel">
-        <div class="panel-heading dark-heading"><h2>♟ Recent users</h2><a href="#users">View all →</a></div>
-        <table id="users">
-          <thead><tr><th>S.No.</th><th>UID</th><th>Name</th><th>Sites</th></tr></thead>
-          <tbody>
-            <tr><td>01</td><td>AQ001</td><td>Ajay Singh</td><td>9</td></tr>
-            <tr><td>02</td><td>AQ002</td><td>Pankaj dev</td><td>3</td></tr>
-            <tr><td>03</td><td>AQ003</td><td>Devraj Bhosale</td><td>2</td></tr>
-            <tr><td>04</td><td>AQ004</td><td>Suman Singh</td><td>7</td></tr>
-            <tr><td>05</td><td>AQ005</td><td>Priti goel</td><td>9</td></tr>
-            <tr><td>06</td><td>AQ006</td><td>Akshay Kumar</td><td>6</td></tr>
-          </tbody>
-        </table>
-      </article>
-
-      <section class="stats-stack" id="farm-stats" aria-label="Farm statistics">
-        <article class="stat-card"><span>⌂</span><label>Sites</label><b>23</b><i>➜</i></article>
-        <article class="stat-card"><span>🌱</span><label>Nodes</label><b>54</b><i>➜</i></article>
-        <article class="stat-card"><span>♧</span><label>Gateways</label><b>23</b><i>➜</i></article>
-        <article class="stat-card"><span>♙</span><label>Users</label><b>23</b><i>➜</i></article>
       </section>
-
-      <article class="panel map-panel" id="farm-map">
-        <div class="map-title">
-          <div><h2>Farm location map</h2><p>Zoom in to view roads, houses and farm lots</p></div>
-          <span class="map-live">● Map</span>
-        </div>
-        <div id="farmMap" role="application" aria-label="Interactive farm map"></div>
-        <div class="map-note">Demo map view. Set your actual farm coordinates in dashboard.js.</div>
-      </article>
-
-      <article class="panel chart-panel" id="depth-chart">
-        <div class="panel-heading chart-heading"><h2>Depth wise data</h2><select aria-label="Select farm site"><option>Site name 1</option></select></div>
-        <div class="chart">
-          <div class="y-labels"><span>40 ppm</span><span>30 ppm</span><span>20 ppm</span><span>10 ppm</span><span>0 ppm</span></div>
-          <svg viewBox="0 0 440 260" role="img" aria-label="Sample depth-wise data chart">
-            <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#45d66a" stop-opacity=".55"/><stop offset="1" stop-color="#45d66a" stop-opacity=".05"/></linearGradient></defs>
-            <g class="grid-lines"><path d="M20 20H420 M20 70H420 M20 120H420 M20 170H420 M20 220H420"/><path d="M20 20V220 M77 20V220 M134 20V220 M191 20V220 M248 20V220 M305 20V220 M362 20V220 M420 20V220"/></g>
-            <path class="chart-area" d="M20 190 L77 170 L134 100 L191 70 L248 170 L305 150 L362 70 L420 30 L420 220 L20 220Z"/>
-            <path class="chart-line" d="M20 190 L77 170 L134 100 L191 70 L248 170 L305 150 L362 70 L420 30"/>
-            <g class="chart-dots"><circle cx="20" cy="190" r="4"/><circle cx="77" cy="170" r="4"/><circle cx="134" cy="100" r="4"/><circle cx="191" cy="70" r="4"/><circle cx="248" cy="170" r="4"/><circle cx="305" cy="150" r="4"/><circle cx="362" cy="70" r="4"/><circle cx="420" cy="30" r="4"/></g>
-          </svg>
-          <div class="x-labels"><span>10 am</span><span>11 am</span><span>12 pm</span><span>01 pm</span><span>02 pm</span><span>03 pm</span><span>04 pm</span><span>05 pm</span></div>
-        </div>
-      </article>
-    </section>
     <footer class="dashboard-footer">AGRO-PICK · Smart farming, better growing.</footer>
   </main>
 

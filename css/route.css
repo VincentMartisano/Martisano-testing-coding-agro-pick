@@ -34,21 +34,21 @@ body.route-page {
   padding: 4px 7px 18px;
 }
 .route-heading .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.8px;
-  color: #438b25;
+  color: #11140f;
   font-weight: 900;
 }
 .route-heading h1 {
   font-size: 30px;
   line-height: 1.2;
-  color: #064c20;
+  color: #000000;
   margin: 5px 0;
 }
 .route-heading p:last-child {
-  font-size: 12px;
-  color: #35573b;
-  max-width: 680px;
+  font-size: 18px;
+  color: #000000;
+  max-width: 700px;
 }
 .route-live,
 .map-status {
@@ -154,7 +154,7 @@ body.route-page {
 }
 .route-map-title h2 {
   font-size: 17px;
-  color: #064c20;
+  color: #000000;
 }
 .route-map-title h2 i {
   color: #54a82b;
