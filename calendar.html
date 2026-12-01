@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGRO-PICK | Calendar</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/calendar.css">
+</head>
+<body class="dashboard-page calendar-page">
+  <aside class="sidebar">
+    <a class="dash-brand" href="index.html">
+      <img src="images/farmer-logo.png" alt="AGRO-PICK farmer logo">
+      <span>AGRO-PICK</span>
+    </a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a href="dashboard.html"><span>⌂</span>Dashboard</a>
+      <a href="route.html"><span>⌖</span>Route Map</a>
+      <a href="alerts.html"><span>♧</span>Alerts</a>
+      <a class="selected" href="calendar.html"><span>📅</span>Calendar</a>
+      <a href="dashboard.html#profile"><span>♙</span>Profile</a>
+      <a href="login.html" id="logoutLink"><span>⇥</span>Logout</a>
+    </nav>
+    <div class="sidebar-farm-art" aria-hidden="true">🌱　🌾　🚜</div>
+  </aside>
+
+  <main class="dashboard-main calendar-main">
+    <header class="topbar calendar-topbar">
+      <a class="calendar-back" href="dashboard.html">← Back to Dashboard</a>
+      <span id="todayLabel" class="calendar-today-label"></span>
+    </header>
+
+    <section class="calendar-intro">
+      <p class="calendar-eyebrow">AGRO-PICK FARM MANAGEMENT</p>
+      <h1>Farm Activity Calendar</h1>
+      <p>Plan and manage planting, harvesting, watering, and farm pickup schedules.</p>
+    </section>
+
+    <section class="calendar-layout">
+      <article class="calendar-panel">
+        <div class="calendar-panel-heading">
+          <div>
+            <p class="calendar-eyebrow">SCHEDULE OVERVIEW</p>
+            <h2 id="monthYear">Month Year</h2>
+          </div>
+          <div class="calendar-controls">
+            <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+            <button type="button" id="todayButton">Today</button>
+            <button type="button" id="nextMonth" aria-label="Next month">›</button>
+          </div>
+        </div>
+
+        <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+          <div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div id="calendarDays" class="calendar-grid calendar-days" aria-label="Monthly calendar"></div>
+        <div class="calendar-legend">
+          <span><i class="legend-today"></i>Today</span>
+          <span><i class="legend-event"></i>Has activity</span>
+          <span><i class="legend-selected"></i>Selected date</span>
+        </div>
+      </article>
+
+      <aside class="calendar-side-panel">
+        <section class="calendar-form-card">
+          <p class="calendar-eyebrow">ADD TO YOUR SCHEDULE</p>
+          <h2>New Farm Activity</h2>
+          <form id="eventForm">
+            <label for="eventName">Activity name</label>
+            <input id="eventName" type="text" maxlength="80" placeholder="e.g. Water vegetable crops" required>
+
+            <label for="eventDate">Date</label>
+            <input id="eventDate" type="date" required>
+
+            <label for="eventCategory">Category</label>
+            <select id="eventCategory">
+              <option value="Planting">Planting</option>
+              <option value="Watering">Watering</option>
+              <option value="Harvesting">Harvesting</option>
+              <option value="Pickup">Farm pickup</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label for="eventNotes">Notes (optional)</label>
+            <textarea id="eventNotes" rows="3" maxlength="250" placeholder="Add a short note..."></textarea>
+
+            <button class="calendar-add-button" type="submit">+ Add Activity</button>
+            <p id="formMessage" class="calendar-form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="calendar-events-card">
+          <div class="events-heading">
+            <div><p class="calendar-eyebrow">YOUR SCHEDULE</p><h2 id="eventsTitle">Activities</h2></div>
+            <span id="eventCount" class="event-count">0</span>
+          </div>
+          <p id="selectedDateLabel" class="selected-date-label"></p>
+          <div id="eventList" class="calendar-event-list"></div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="dashboard-footer">AGRO-PICK · Smart farming, better growing.</footer>
+  </main>
+  <script src="js/calendar.js"></script>
+</body>
+</html>
