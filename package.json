@@ -1,0 +1,12 @@
+{
+  "name": "agro-pick-live-alerts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AGRO-PICK website with OpenWeather live alerts proxy",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

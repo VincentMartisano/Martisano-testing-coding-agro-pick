@@ -16,8 +16,9 @@
       <a href="dashboard.html"><span>⌂</span>Dashboard</a>
       <a href="route.html"><span>⌖</span>Route Map</a>
       <a class="selected" href="alerts.html"><span>♧</span>Alerts <b class="alert-count" id="sidebarAlertCount">3</b></a>
-      <a href="calendar.html"><span>📅</span>Calendar</a>
+      <a href="landslide"><span>🛘</span>landslide</a>
       <a href="dashboard.html#profile"><span>♙</span>Profile</a>
+          <a href="calendar.html"><span>📅</span>Calendar</a>
     </nav>
     <div class="sidebar-farm-art" aria-hidden="true">🌱　🌾　🚜</div>
   </aside>
@@ -33,19 +34,36 @@
         <div>
           <p class="eyebrow">AGRO-PICK NOTIFICATIONS</p>
           <h1 id="alertsTitle">Alerts &amp; Advisories</h1>
-          <p>Weather, landslide, road and farm pickup reminders for Bukidnon.</p>
+          <p>OpenWeather warnings, landslide awareness, road and farm pickup reminders for Bukidnon.</p>
         </div>
-        <button class="mark-all-read" id="markAllRead" type="button">✓ Mark all as read</button>
+        <div class="alerts-heading-actions">
+          <button class="enable-browser-notifications" id="enableBrowserNotifications" type="button">🔔 Enable Notifications</button>
+          <button class="mark-all-read" id="markAllRead" type="button">✓ Mark all as read</button>
+        </div>
       </div>
 
       <div class="alert-summary-grid">
-        <article class="alert-summary-card"><span class="summary-icon weather-summary">☔</span><div><b id="weatherAlertTotal">1</b><small>Weather alerts</small></div></article>
-        <article class="alert-summary-card"><span class="summary-icon land-summary">⛰</span><div><b id="landslideAlertTotal">1</b><small>Landslide advisories</small></div></article>
-        <article class="alert-summary-card"><span class="summary-icon road-summary">🚧</span><div><b id="roadAlertTotal">1</b><small>Road reminders</small></div></article>
-        <article class="alert-summary-card"><span class="summary-icon unread-summary">●</span><div><b id="unreadAlertTotal">3</b><small>Unread alerts</small></div></article>
-        <article class="alert-summary-card"><span class="summary-icon unread-summary">●</span><div><b id="totalAlerts">5</b><small>Total alerts</small></div></article>
-        <article class="alert-summary-card"><span class="summary-icon flood-summary">🌊</span><div><b id="floodAlertTotal">1</b><small>Flood alerts</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon weather-summary">☔</span><div><b id="weatherAlertTotal">0</b><small>Weather alerts</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon land-summary">⛰</span><div><b id="landslideAlertTotal">0</b><small>Landslide advisories</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon road-summary">🚧</span><div><b id="roadAlertTotal">0</b><small>Road reminders</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon unread-summary">●</span><div><b id="unreadAlertTotal">0</b><small>Unread alerts</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon unread-summary">●</span><div><b id="totalAlerts">0</b><small>Total alerts</small></div></article>
+        <article class="alert-summary-card"><span class="summary-icon flood-summary">🌊</span><div><b id="floodAlertTotal">0</b><small>Flood alerts</small></div></article>
       </div>
+
+      <section class="openweather-panel" aria-labelledby="openWeatherTitle">
+        <div class="openweather-heading">
+          <div><p class="eyebrow">LIVE WEATHER WARNINGS</p><h2 id="openWeatherTitle">OpenWeather Alerts</h2><p>Official weather alerts returned for selected Bukidnon monitoring locations.</p></div>
+          <button id="refreshWeatherAlerts" type="button">↻ Refresh</button>
+        </div>
+        <div id="openWeatherStatus" class="openweather-status" role="status">Connecting to the AGRO-PICK weather alert service…</div>
+        <p class="openweather-updated" id="openWeatherUpdated">Last checked: not yet checked · Auto-check every 10 minutes</p>
+        <div class="monitoring-locations" id="monitoringLocations">Monitoring: Malaybalay, Valencia, Manolo Fortich and Lantapan</div>
+        <div id="openWeatherAlertList" class="openweather-list" aria-live="polite"></div>
+        <p class="openweather-note">Alerts appear only when OpenWeather provides them for this location. No alert returned does not guarantee safe conditions. Check PAGASA and local authorities.</p>
+      </section>
+
+      <div id="alertToastRegion" class="alert-toast-region" aria-live="polite" aria-atomic="false"></div>
 
       <div class="alerts-panel">
         <div class="alerts-toolbar">
@@ -59,28 +77,9 @@
           </div>
         </div>
         <div class="alert-list" id="alertList" aria-live="polite">
-          <article class="alert-item unread" data-category="weather" data-unread="true">
-            <span class="alert-item-icon weather-summary">☔</span>
-            <div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">WEATHER ADVISORY</span><time>Today · 8:30 AM</time></div><h3>Rainfall advisory</h3><p>Rain is possible in the area. Check the latest forecast before scheduling your farm pickup.</p><small>Check the latest local weather before departure.</small></div><span class="unread-dot" aria-label="Unread"></span>
-          </article>
-          <article class="alert-item unread" data-category="landslide" data-unread="true">
-            <span class="alert-item-icon land-summary">⛰</span>
-            <div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">LANDSLIDE AWARENESS</span><time>Today · 7:15 AM</time></div><h3>Use caution near steep slopes</h3><p>Wet or steep roads may be hazardous after prolonged rain. Confirm local conditions before departure.</p><small>Check the route and local advisories.</small></div><span class="unread-dot" aria-label="Unread"></span>
-          </article>
-          <article class="alert-item unread" data-category="road" data-unread="true">
-            <span class="alert-item-icon road-summary">🚧</span>
-            <div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">ROAD REMINDER</span><time>Today · 6:40 AM</time></div><h3>Verify road passability</h3><p>Check with local authorities or your supplier for road works, closures, and safe access to the farm.</p><small>Confirm road conditions before pickup.</small></div><span class="unread-dot" aria-label="Unread"></span>
-          </article>
-          <article class="alert-item" data-category="pickup" data-unread="false">
-            <span class="alert-item-icon pickup-summary">🌾</span>
-            <div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">PICKUP REMINDER</span><time>Yesterday · 3:00 PM</time></div><h3>Confirm your farm pickup schedule</h3><p>Contact the farmer to confirm product availability, quantity, and pickup time.</p><small>Applies to your selected farm destination.</small></div>
-          </article>
-          <article class="alert-item" data-category="flood" data-unread="false">
-            <span class="alert-item-icon flood-summary">🌊</span>
-            <div class="alert-item-content"><div class="alert-item-meta"><span class="alert-type">FLOOD REMINDER</span><time>Yesterday · 2:30 PM</time></div><h3>Check for possible flooding</h3><p>Check low-lying roads and river crossings for rising water before travelling to the farm.</p><small>Do not cross flooded roads.</small></div>
-          </article>
+          <p class="alerts-empty">Waiting for live weather data…</p>
         </div>
-        <p class="alerts-disclaimer">Prototype advisories only. These sample alerts are not official PAGASA, MGB, DPWH or LGU emergency warnings. Verify current conditions with local authorities.</p>
+        <p class="alerts-disclaimer">Live weather warnings are supplied by OpenWeather from available national weather-agency alerts. OpenWeather does not provide confirmed landslide incidents, flood observations or road-closure reports for every location. No alert returned does not mean the area is safe. Always verify with PAGASA, MGB, DPWH and the LGU.</p>
       </div>
     </section>
     <footer class="dashboard-footer">AGRO-PICK · Smart farming, better growing.</footer>

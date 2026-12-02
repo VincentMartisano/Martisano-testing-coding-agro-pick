@@ -1271,3 +1271,141 @@ body.dashboard-page:before {
     min-height: 270px;
   }
 }
+
+/* OpenWeather alerts section */
+.openweather-panel{background:rgba(255,255,239,.97);border:1.5px solid #e7eedc;border-radius:22px;padding:22px;margin:0 0 18px;box-shadow:0 8px 22px #254b1933}
+.openweather-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px}
+.openweather-heading .eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:900;color:#16813b;margin-bottom:5px}
+.openweather-heading h2{font-size:23px;color:#103c1c;margin-bottom:5px}
+.openweather-heading p:not(.eyebrow){font-size:13px;color:#657365}
+.openweather-heading button{border:0;border-radius:22px;padding:10px 17px;background:#087b32;color:#fff;font-weight:800;cursor:pointer}
+.openweather-heading button:disabled{opacity:.6;cursor:wait}
+.openweather-status{padding:12px 15px;background:#edf7e8;border-left:4px solid #249448;border-radius:9px;color:#285b32;font-weight:700;font-size:14px;margin-bottom:12px}
+.openweather-list{display:grid;gap:11px}
+.openweather-alert{padding:16px;border:1px solid #f0d79b;border-left:5px solid #e4a323;border-radius:12px;background:#fffaf0}
+.openweather-alert-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.openweather-alert-top strong{font-size:17px;color:#573d0d}
+.openweather-tag{font-size:10px;font-weight:900;text-transform:uppercase;background:#ffedc6;color:#855400;border-radius:20px;padding:5px 9px}
+.openweather-source,.openweather-description{font-size:13px;line-height:1.55;color:#4f5148;margin:6px 0}
+.openweather-times{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#6c624d}
+.openweather-empty{padding:17px;border:1px dashed #b8cbb0;border-radius:10px;background:#f7fbf3;color:#536650;font-size:13px}
+.openweather-note{font-size:11px;line-height:1.5;color:#7a8276;margin-top:12px}
+@media(max-width:700px){.openweather-heading{align-items:flex-start;flex-direction:column}.openweather-heading button{align-self:flex-start}}
+
+/* Live-alert service status and Bukidnon monitoring coverage */
+.openweather-updated {
+  color: #718071;
+  font-size: 11px;
+  margin: -5px 0 8px;
+}
+.monitoring-locations {
+  color: #426348;
+  background: #f1f8e9;
+  border: 1px solid #dcebd2;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 11px;
+  margin-bottom: 13px;
+}
+.openweather-status {
+  overflow-wrap: anywhere;
+}
+.alert-item:focus-visible {
+  outline: 3px solid #168b43;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+
+/* New-alert notifications */
+.alerts-heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.enable-browser-notifications {
+  border: 1px solid #0b7835;
+  border-radius: 12px;
+  background: #f4fff0;
+  color: #0b7835;
+  font-weight: 800;
+  padding: 12px 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.enable-browser-notifications:hover {
+  background: #e3f6df;
+}
+.alert-toast-region {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 9999;
+  width: min(370px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.alert-toast {
+  position: relative;
+  padding: 15px 42px 14px 16px;
+  border: 1px solid #f2c7a9;
+  border-left: 5px solid #df7628;
+  border-radius: 14px;
+  background: #fffef3;
+  color: #173e20;
+  box-shadow: 0 12px 32px #001b1238;
+  animation: alertToastIn .22s ease-out;
+  pointer-events: auto;
+}
+.alert-toast strong,
+.alert-toast span {
+  display: block;
+}
+.alert-toast strong {
+  color: #a64d14;
+  font-size: 13px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.alert-toast span {
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.alert-toast p {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #526452;
+}
+.alert-toast-close {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  border: 0;
+  background: transparent;
+  color: #5c6c5d;
+  font-size: 23px;
+  cursor: pointer;
+}
+@keyframes alertToastIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .alerts-heading-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .alerts-heading-actions button {
+    font-size: 12px;
+    padding: 10px 11px;
+  }
+  .alert-toast-region {
+    top: 10px;
+    right: 10px;
+  }
+}
